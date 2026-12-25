@@ -1,0 +1,9 @@
+
+numpy
+scipy
+pandas
+matplotlib
+scikit-learn
+tensorflow
+neurokit2
+jupyter
