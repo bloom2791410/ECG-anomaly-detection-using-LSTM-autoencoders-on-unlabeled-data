@@ -1,74 +1,100 @@
-# ECG-Anomaly-Detection-using-Conv1D-Autoencoder
+# ECG Anomaly Detection using Conv1D Autoencoder
 
-## 1. Project Overview
+## Overview
 
-This project focuses on detecting abnormal patterns in Electrocardiogram (ECG) signals using a Convolutional 1D Autoencoder.
+This project focuses on detecting abnormal ECG heartbeat patterns using a **1D Convolutional Autoencoder (Conv1D Autoencoder)**.
 
-The main objective is to identify heartbeat segments with unusual signal patterns through an unsupervised learning approach.
+The model learns to reconstruct ECG heartbeat segments from unlabeled data. Reconstruction errors are then used to identify potentially abnormal patterns.
 
-## 2. Objectives
+The project focuses on heartbeat-level anomaly detection rather than disease classification.
 
-- Process and analyze raw ECG signals.
-- Segment ECG signals into individual heartbeats.
-- Build a Conv1D Autoencoder to learn normal heartbeat patterns.
-- Analyze reconstruction errors to identify potentially abnormal segments.
+## Objectives
 
-## 3. Technologies Used
+- Process raw ECG signals.
+- Extract heartbeat segments based on R-peaks.
+- Build a Conv1D Autoencoder for ECG reconstruction.
+- Calculate reconstruction errors.
+- Identify potentially abnormal heartbeat patterns using a statistical threshold.
 
-- **Programming Language:** Python
-- **Data Processing:** NumPy, Pandas
-- **Visualization:** Matplotlib
-- **Deep Learning:** Conv1D Autoencoder
-- **Environment:** Jupyter Notebook
+## Methodology
 
-## 4. Methodology
+The project pipeline consists of the following steps:
 
-### Data Preprocessing
-- ECG signal filtering.
-- Signal normalization.
-- R-peak detection.
-- Heartbeat segmentation.
+1. **Signal preprocessing:** Apply Butterworth bandpass filtering.
+2. **Heartbeat segmentation:** Extract 150-sample segments around each R-peak (200 ms before and 400 ms after).
+3. **Normalization:** Apply Z-score normalization.
+4. **Model development:** Train a 1D Convolutional Autoencoder.
+5. **Anomaly detection:** Calculate reconstruction errors and determine a threshold using the training error distribution.
 
-### Model Architecture
+## Model Architecture
 
-The model uses a Convolutional 1D Autoencoder architecture:
+The Conv1D Autoencoder consists of:
 
 - Encoder: Conv1D and MaxPooling1D layers.
-- Latent representation: Compressed signal features.
-- Decoder: Reconstructs the input heartbeat signal.
+- Decoder: Conv1D and UpSampling1D layers.
+- Reconstruction output: ECG heartbeat segment.
 
-### Anomaly Detection
+**Input shape:** (150, 1)
 
-- Calculate reconstruction error using Mean Squared Error (MSE).
-- Estimate a statistical threshold from training reconstruction errors.
-- Identify heartbeat segments with reconstruction errors exceeding the threshold.
+## Experimental Results
 
-## 5. Model Evaluation
+The final experiment reported:
 
-The model is trained and evaluated using training and validation data.
+| Metric | Result |
+|---|---:|
+| Best validation loss | 0.00021693 |
+| Best epoch | 33 |
+| Anomaly threshold | 0.000883 |
+| Test heartbeat segments | 79,413 |
+| Detected potential anomalies | 764 |
+| Anomaly rate | 0.9621% |
 
-Model performance is analyzed through:
-- Training and validation loss.
-- Reconstruction error distribution.
-- Statistical anomaly threshold.
+These results represent reconstruction-based anomaly detection, not clinically confirmed abnormal heartbeats.
 
-## 6. Limitations
+## Technologies
 
-- The project focuses on heartbeat-level anomaly detection, not disease classification.
-- An independent external test dataset has not yet been used.
-- Real-time hardware deployment has not been implemented.
+- Python
+- TensorFlow / Keras
+- NumPy
+- SciPy
+- Pandas
+- Matplotlib
+- NeuroKit2
+- Jupyter Notebook
 
-## 7. Future Work
+## Project Structure
 
+```text
+ECG-Anomaly-Detection/
+├── data/
+├── notebooks/
+│   ├── README.md
+│   └── 01_signal_preprocessing.ipynb
+├── src/
+│   ├── model.py
+│   ├── preprocessing.py
+│   └── evaluation.py
+├── requirements.txt
+├── .gitignore
+└── README.md
+```
+
+## Limitations
+
+- The model has not been validated on an independent external dataset.
+- The detected anomalies have not been clinically confirmed.
+- Real-time deployment on embedded hardware has not yet been implemented.
+
+## Future Work
+
+- Improve model robustness.
 - Evaluate the model on independent ECG datasets.
-- Improve anomaly detection performance.
-- Explore deployment on embedded systems for real-time ECG monitoring.
+- Explore real-time ECG anomaly detection on embedded devices.
 
-## 8. Author
+## Author
 
-**Nguyen Thi Ngoc Han**
+**Nguyễn Thị Ngọc Hân**
 
-Mathematics and Informatics Student  
+Mathematics and Informatics Student
+
 VNU University of Science
-
-GitHub: https://github.com/bloom2791410
