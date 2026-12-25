@@ -1,0 +1,59 @@
+
+import numpy as np
+
+
+def reconstruction_errors(model, data):
+    """
+    Calculate reconstruction MSE for each ECG heartbeat.
+    """
+    data = np.asarray(data, dtype=np.float32)
+
+    reconstructed = model.predict(data, verbose=0)
+
+    errors = np.mean(
+        np.square(data - reconstructed),
+        axis=(1, 2)
+    )
+
+    return errors
+
+
+def calculate_threshold(train_errors, n_std=3):
+    """
+    Calculate anomaly threshold using mean + 3 standard deviations.
+    """
+    train_errors = np.asarray(train_errors, dtype=np.float64)
+
+    mean_error = np.mean(train_errors)
+    std_error = np.std(train_errors)
+
+    threshold = mean_error + n_std * std_error
+
+    return threshold
+
+
+def detect_anomalies(errors, threshold):
+    """
+    Flag samples whose reconstruction error exceeds the threshold.
+    """
+    errors = np.asarray(errors)
+
+    return errors > threshold
+
+
+def evaluate_detection(errors, threshold):
+    """
+    Summarize anomaly detection results.
+    """
+    anomalies = detect_anomalies(errors, threshold)
+
+    total = len(errors)
+    abnormal = int(np.sum(anomalies))
+    normal = total - abnormal
+
+    return {
+        "total_samples": total,
+        "anomaly_count": abnormal,
+        "normal_count": normal,
+        "anomaly_rate": abnormal / total if total else 0.0
+    }
