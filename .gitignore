@@ -1,0 +1,28 @@
+# Python
+__pycache__/
+*.py[cod]
+*.so
+
+# Virtual environments
+.venv/
+venv/
+env/
+
+# Jupyter
+.ipynb_checkpoints/
+
+# Model checkpoints
+*.h5
+*.keras
+*.pth
+*.pt
+*.ckpt
+
+# Data files - do not publish raw ECG data
+data/*
+!data/.gitkeep
+
+# Temporary files
+.DS_Store
+Thumbs.db
+*.log
